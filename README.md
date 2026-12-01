@@ -53,7 +53,7 @@ This personal project combines my interests in motorsports, data analytics, stat
 Lap-time analysis showing tire stint performance
 and degradation trends using historical Formula 1 data.
 
-![Lap Time Analysis](lap_time_analysis.png)
+![Lap Time Analysis](lap_time_analysis.jpeg)
 
 ## Author
 
