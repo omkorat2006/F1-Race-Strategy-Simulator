@@ -48,6 +48,13 @@ https://openf1.org/
 
 This personal project combines my interests in motorsports, data analytics, statistical modeling, and race strategy while developing practical programming and analytical skills.
 
+## Example Visualization
+
+Lap-time analysis showing tire stint performance
+and degradation trends using historical Formula 1 data.
+
+![Lap Time Analysis](lap_time_analysis.png)
+
 ## Author
 
 Om Korat
