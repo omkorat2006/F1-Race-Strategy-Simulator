@@ -4,7 +4,7 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B)
 ![Plotly](https://img.shields.io/badge/Plotly-Interactive_Visualizations-3F4F75)
 ![OpenF1](https://img.shields.io/badge/Data-OpenF1-E10600)
-![Status](https://img.shields.io/badge/Status-Deployment_Pending-orange)
+![Status](https://img.shields.io/badge/Status-Live-brightgreen)
 
 ## Project Overview
 
@@ -23,7 +23,15 @@ Streamlit web application.
 
 ## Live Dashboard
 
-Public deployment coming soon.
+[![Launch Dashboard](https://img.shields.io/badge/Launch-Interactive_Dashboard-E10600?style=for-the-badge&logo=streamlit&logoColor=white)](https://omkorat-f1-race-strategy-simulator.streamlit.app/)
+
+**[Access the Live Formula 1 Race Strategy Simulator](https://omkorat-f1-race-strategy-simulator.streamlit.app/)**
+
+Explore historical Formula 1 race strategies, configure simulation
+parameters, compare optimized pit-stop timings and download
+analytical results directly from your browser.
+
+No installation or account is required.
 
 ## Key Features
 
