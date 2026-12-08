@@ -1,0 +1,5 @@
+year,country_name,race_name,max_tyre_life,tyre_age_credit,min_tyre_sets,min_dry_compounds,notes,source
+2023,Qatar,Qatar Grand Prix,18,2,,,Individual remaining tyre life allowances apply,FIA
+2025,Monaco,Monaco Grand Prix,,0,3,2,Minimum three tyre sets required,FIA
+2025,Qatar,Qatar Grand Prix,25,0,,,Maximum 25 laps per tyre set,Pirelli
+2026,Qatar,Qatar Grand Prix,27,0,,,Maximum 27 laps per tyre set,Formula 1

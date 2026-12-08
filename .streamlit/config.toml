@@ -1,0 +1,40 @@
+[theme]
+
+#Core dashboard colors
+base = "dark"
+primaryColor = "#E10600"
+backgroundColor = "#0B0D10"
+secondaryBackgroundColor = "#191C22"
+textColor = "#F3F4F6"
+
+#Typography
+font = "Rajdhani:https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap"
+baseFontSize = 16
+baseFontWeight = 500
+
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+headingFontSizes = ["3rem", "2.25rem", "1.75rem", "1.5rem", "1.25rem", "1rem"]
+
+#Performance metrics
+metricValueFontSize = "2rem"
+metricValueFontWeight = 700
+
+#Borders and components
+borderColor = "#30343B"
+dataframeBorderColor = "#30343B"
+dataframeHeaderBackgroundColor = "#22262D"
+showWidgetBorder = true
+
+baseRadius = "0.4rem"
+buttonRadius = "0.4rem"
+
+#Links
+linkColor = "#60A5FA"
+
+
+[server]
+runOnSave = true
+
+
+[browser]
+gatherUsageStats = false

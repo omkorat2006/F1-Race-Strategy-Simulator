@@ -1,152 +1,395 @@
 # Formula 1 Race Strategy & Pit Stop Optimization Simulator
 
-**Project Status: Core Simulation Engine Complete | Interactive Dashboard In Development**
+![Python](https://img.shields.io/badge/Python-3.12-3776AB)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B)
+![Plotly](https://img.shields.io/badge/Plotly-Interactive_Visualizations-3F4F75)
+![OpenF1](https://img.shields.io/badge/Data-OpenF1-E10600)
+![Status](https://img.shields.io/badge/Status-Deployment_Pending-orange)
 
 ## Project Overview
 
-A Python-based Formula 1 race strategy simulator that uses historical racing data to analyze tire degradation, fuel effects, lap-time performance, pit-stop timing, and race-specific tire regulations.
+An interactive motorsport analytics application that uses
+historical Formula 1 race data, statistical modeling and
+constrained optimization to evaluate alternative pit-stop
+strategies.
 
-The simulator generates, evaluates, and ranks alternative pit-stop strategies to identify the strategy that minimizes predicted total race time within defined constraints.
+The simulator analyzes tyre degradation, estimated fuel effects,
+pit-stop time losses and historical racing performance to identify
+potential improvements in race strategy.
+
+Originally developed as a Python research project in Google Colab,
+the simulator has been expanded into a complete interactive
+Streamlit web application.
+
+## Live Dashboard
+
+Public deployment coming soon.
+
+## Key Features
+
+- Dynamic season, Grand Prix and driver selection
+- Historical race data retrieval through the OpenF1 API
+- Automated data cleaning and outlier filtering
+- Stint-specific linear regression models
+- Fuel-adjusted tyre degradation analysis
+- Historical race-time reconstruction
+- Constrained pit-stop timing optimization
+- One-stop, two-stop and multi-stop strategy support
+- Race-specific regulatory filtering
+- Configurable optimization parameters
+- Fuel sensitivity analysis
+- Chronological held-out model validation
+- 13 interactive Plotly visualizations
+- Interactive strategy rankings
+- API caching and session state management
+- Downloadable CSV datasets and complete ZIP reports
+- Responsive motorsport-inspired dashboard
+
+## Dashboard Sections
+
+| Section | Functionality |
+| --- | --- |
+| Strategy Analysis | Tyre strategies, pit-stop recommendations, cumulative race time, strategy advantage, heatmaps and rankings |
+| Performance Analysis | Actual and predicted lap times, tyre degradation and historical stint data |
+| Sensitivity Analysis | Effects of alternative fuel assumptions on tyre degradation and strategy |
+| Model Validation | Held-out predictions, MAE, RMSE and historical reconstruction accuracy |
+| Regulations & Pit Stops | Regulatory coverage, strategy eligibility and estimated pit-stop losses |
+| Downloads | Simulation summaries, individual datasets and complete ZIP reports |
+
+## Project Architecture
+
+```mermaid
+flowchart TD
+    A[OpenF1 API] --> B[Historical Race Data]
+    B --> C[Data Cleaning and Filtering]
+    C --> D[Tyre Degradation Modeling]
+    D --> E[Pit-Stop Loss Estimation]
+    E --> F[Historical Race-Time Reconstruction]
+    F --> G[Strategy Optimization]
+    R[Race Regulations Database] --> G
+    D --> H[Model Validation]
+    G --> I[Interactive Streamlit Dashboard]
+    H --> I
+    I --> J[CSV and ZIP Exports]
+```
+
+## Methodology
+
+### 1. Data Collection
+
+Historical lap times, tyre compounds, stint boundaries,
+driver information and pit-stop records are retrieved
+dynamically through the OpenF1 API.
+
+Historical data availability depends on the selected
+race and driver.
+
+### 2. Data Cleaning
+
+The simulator removes duplicate records, missing lap
+durations, opening laps, pit-in laps and pit-out laps.
+
+Unusually slow laps exceeding 115% of their respective
+stint median are excluded from regression modeling.
+
+### 3. Performance Modeling
+
+Stint-specific linear regression models estimate the
+relationship between tyre usage and fuel-adjusted lap times.
+
+The fuel effect is configurable, allowing users to
+evaluate alternative modeling assumptions.
+
+### 4. Pit-Stop Loss Estimation
+
+Representative pit-stop time losses are estimated using
+historical lap times surrounding each pit stop.
+
+Contaminated or invalid estimates are excluded from
+the representative average.
+
+### 5. Strategy Optimization
+
+Alternative pit-stop combinations are generated within
+a configurable window surrounding the historical stops.
+
+Candidate strategies are evaluated according to:
+
+- Total race distance
+- Chronological pit-stop ordering
+- Positive stint lengths
+- Historical tyre compound sequence
+- Historical number of pit stops
+- Recorded race-specific restrictions
+
+Eligible strategies are ranked according to their
+predicted total race time.
+
+### 6. Sensitivity Analysis
+
+Alternative fuel-effect assumptions are evaluated to
+determine how changes in the model affect estimated
+tyre degradation and recommended pit-stop timing.
+
+### 7. Model Validation
+
+A configurable chronological training and testing split
+is applied within eligible tyre stints.
+
+Prediction accuracy is evaluated using:
+
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- Individual stint prediction errors
+- In-sample versus held-out accuracy
+- Historical race-time reconstruction error
+
+## Example Case Study
+
+### Bahrain Grand Prix 2024 — Lando Norris
+
+Default simulation parameters:
+
+- Fuel effect: 0.05 seconds per lap
+- Optimization window: ±3 laps
+- Model training fraction: 80%
+
+| Metric | Result |
+| --- | ---: |
+| Recorded laps | 57 |
+| Usable racing laps | 52 |
+| Historical pit stops | 13, 33 |
+| Optimized pit stops | 13, 35 |
+| Historical strategy rank | 14 |
+| Strategies evaluated | 49 |
+| Historical simulated time | 5553.467 s |
+| Optimized race time | 5553.098 s |
+| Potential time savings | 0.369 s |
+| Average estimated pit loss | 24.144 s |
+| Held-out MAE | 0.1901 s |
+| Held-out RMSE | 0.2293 s |
+| Historical reconstruction error | 0.161 s |
+
+The model recommends delaying the second pit stop by
+two laps under the selected assumptions.
+
+### Additional Tested Race Configurations
+
+| Season | Grand Prix | Driver | Modeled Time Savings |
+| --- | --- | --- | ---: |
+| 2023 | Italy | Carlos Sainz | 0.988 s |
+| 2023 | Qatar | Max Verstappen | 3.333 s |
+| 2024 | Bahrain | Lando Norris | 0.369 s |
+| 2024 | Bahrain | Esteban Ocon | 1.167 s |
+| 2025 | Monaco | Lando Norris | 13.359 s |
+| 2025 | Qatar | Max Verstappen | 0.000 s |
+| 2026 | Australia | Alexander Albon | 1.486 s |
+
+The simulator can also handle unsupported race
+configurations through informative warning messages.
+
+Results represent modeled estimates rather than
+guaranteed real-world performance improvements.
+
+## Interactive Visualizations
+
+The dashboard includes 13 interactive graphs:
+
+1. Historical vs. optimized tyre strategy
+2. Actual vs. predicted lap times
+3. Fuel-adjusted tyre degradation
+4. Cumulative race-time comparison
+5. Cumulative strategy advantage
+6. Pit-stop optimization heatmap
+7. Tyre degradation sensitivity
+8. Strategy sensitivity
+9. Held-out lap-time predictions
+10. In-sample vs. held-out model accuracy
+11. Individual stint prediction accuracy
+12. Estimated pit-stop time loss
+13. Strategy eligibility breakdown
+
+## Original Research Notebook
+
+The original Jupyter Notebook contains the research,
+exploratory analysis, mathematical modeling and
+development of the simulation methodology.
+
+[View Original Jupyter Notebook](F1_Race_Strategy_Simulator.ipynb)
+
+![Original Lap-Time Analysis](lap_time_analysis.jpeg)
 
 ## Technologies Used
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- OpenF1 API
-- Google Colab
-- Jupyter Notebook
-- Git & GitHub
+| Technology | Purpose |
+| --- | --- |
+| Python | Application development |
+| pandas | Data processing and analysis |
+| NumPy | Regression and numerical modeling |
+| Plotly | Interactive data visualization |
+| Matplotlib | Original research visualizations |
+| Streamlit | Web application framework |
+| OpenF1 API | Historical Formula 1 data |
+| Git and GitHub | Version control and project documentation |
+| Google Colab | Original research and development |
+| Visual Studio Code | Application development |
 
-## Current Features
+## Repository Structure
 
-### Data Collection & Processing
+```text
+F1-Race-Strategy-Simulator/
+│
+├── .streamlit/
+│   └── config.toml
+├── app.py
+├── simulator.py
+├── visualizations.py
+├── test_simulator.py
+├── race_regulations.csv
+├── requirements.txt
+├── F1_Race_Strategy_Simulator.ipynb
+├── lap_time_analysis.jpeg
+├── .gitignore
+└── README.md
+```
 
-- Historical Formula 1 data collection through the OpenF1 API
-- Dynamic race and driver selection
-- Session-key-based data retrieval
-- Multiple race session selection
-- Automated data cleaning and preprocessing
-- Identification and filtering of pit-related and unusually slow laps
-- Missing data and insufficient stint data handling
+| File | Description |
+| --- | --- |
+| app.py | Interactive Streamlit application |
+| simulator.py | Data processing, modeling and optimization engine |
+| visualizations.py | Interactive Plotly visualization functions |
+| test_simulator.py | Interactive backend verification script |
+| race_regulations.csv | Documented race-specific regulatory restrictions |
+| requirements.txt | Python package dependencies |
+| .streamlit/config.toml | Dashboard theme and application configuration |
+| F1_Race_Strategy_Simulator.ipynb | Original research notebook |
 
-### Tire Degradation & Performance Modeling
+## Running the Application Locally
 
-- Tire compound and stint performance analysis
-- Linear regression modeling of tire degradation
-- Fuel-adjusted lap-time predictions
-- Fuel-consumption sensitivity analysis
-- Residual analysis
-- Pit-stop time-loss estimation
-- Historical race disruption adjustments
+Python 3.12 is recommended to match the tested
+development environment.
 
-### Race Strategy Optimization
+### 1. Clone the repository
 
-- Automated generation of alternative pit-stop strategies
-- Multi-stop strategy simulation
-- Strategy constraint verification
-- Predicted total race-time calculation
-- Strategy ranking based on predicted performance
-- Historical versus optimized strategy comparison
-- Potential time savings and percentage improvement calculations
-- Strategy sensitivity testing
+```bash
+git clone https://github.com/omkorat2006/F1-Race-Strategy-Simulator.git
+cd F1-Race-Strategy-Simulator
+```
 
-### Race Regulations System
+### 2. Create a Python environment
 
-- Expandable race-specific regulations database
-- Dynamic identification of regulations by season and race
-- Estimated driver-specific remaining tire life calculations
-- Maximum stint length enforcement
-- Minimum tire-set and compound requirement checks
-- Regulatory verification status reporting
+```bash
+python3.12 -m venv .venv
+```
 
-### Model Validation & Testing
+Activate the environment on macOS or Linux:
 
-- Chronological training and testing data separation
-- In-sample and held-out lap-time prediction evaluation
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
-- Historical race-time reconstruction
-- Cross-race and cross-driver functionality testing
-- Edge-case testing for zero-stop strategies and insufficient stint data
-- Cumulative race-time consistency verification
+```bash
+source .venv/bin/activate
+```
 
-### Data Visualization
+On Windows PowerShell:
 
-- Tire degradation and lap-time performance graphs
-- Regression residual analysis
-- Historical versus optimized tire strategy comparison
-- Predicted lap-time comparison
-- Cumulative race-time comparison
-- Pit-stop strategy optimization heatmaps
-- Motorsport-inspired visualization design
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-## Example Simulation Results
+### 3. Install dependencies
 
-| Grand Prix | Driver | Historical Pit Stops | Optimized Pit Stops | Predicted Time Savings |
-|---|---|---|---|---:|
-| Qatar 2023 | Max Verstappen | 17, 34, 51 | 14, 31, 48 | 3.333 s |
-| Qatar 2023 | Lando Norris | 13, 27, 44 | 10, 24, 42 | 3.921 s |
-| Qatar 2023 | Oscar Piastri | 12, 25, 43 | 9, 22, 40 | 5.389 s |
-| Monaco 2025 | Lando Norris | 18, 49 | 21, 52 | 13.359 s |
-| Qatar 2025 | Max Verstappen | 7, 32 | 7, 32 | 0.000 s |
+```bash
+python -m pip install -r requirements.txt
+```
 
-Time savings represent model-estimated improvements within the evaluated strategy combinations rather than guaranteed real-world performance gains. Pit-stop timing is represented using modeled tire-stint boundaries.
+### 4. Launch the dashboard
 
-## Model Assumptions & Limitations
+```bash
+python -m streamlit run app.py
+```
 
-- Tire degradation is approximated using linear regression.
-- Fuel-related lap-time improvements are modeled using simplified assumptions.
-- Alternative strategies preserve the historical tire compound sequence and number of pit stops.
-- Pit-stop timing is evaluated within a three-lap window around each historical stint boundary.
-- Historical race disruptions are estimated and treated as fixed delays across alternative strategies.
-- Race-specific regulatory coverage is limited to the implemented database entries.
-- Individual tire-life allowances are estimated using available tire-age information.
-- Traffic, weather changes, driver interactions, and dynamic safety-car effects are not fully modeled.
-- Optimization requires sufficient usable lap data and at least one historical pit stop.
-- Historical reconstruction and held-out lap validation do not independently establish counterfactual strategy accuracy.
-- Results are dependent on the availability and quality of OpenF1 data.
+Open the local URL displayed in the terminal.
 
-## Current Development
+An internet connection is required to retrieve
+historical race data from OpenF1.
 
-The core Python simulation engine has been implemented and tested across multiple drivers, races, seasons, and pit-stop scenarios.
+## Testing and Verification
 
-The next development stage focuses on building a publicly accessible, interactive race strategy dashboard.
+The backend can be tested independently of the dashboard:
 
-Planned dashboard features include:
+```bash
+python test_simulator.py
+```
 
-- Interactive season, Grand Prix, and driver selection
-- On-demand race strategy simulation
-- Key performance indicator dashboard
-- Interactive Plotly visualizations
-- Historical and optimized strategy comparisons
-- Race regulations information panel
-- Downloadable simulation results
-- Professional, team-neutral Formula 1-inspired interface
-- Public deployment using Streamlit
+The verification script checks data collection,
+data cleaning, performance modeling, strategy optimization,
+regulatory filtering, model validation, caching and
+master simulation consistency.
+
+The web application has also undergone manual testing
+across multiple race and driver configurations,
+advanced simulation settings, interactive visualizations,
+download functionality and responsive layouts.
+
+## Model Assumptions and Limitations
+
+- Tyre degradation is modeled using linear regression.
+- Fuel effects are estimated rather than measured directly.
+- Pit-stop losses are estimated from historical lap times.
+- Alternative strategies preserve the historical number
+  of pit stops and tyre compound sequence.
+- Optimization is limited to the selected pit-stop search window.
+- Historical race disruptions remain fixed across
+  alternative strategies.
+- Traffic, overtaking, weather changes, safety car deployment
+  and competitor responses are not explicitly simulated.
+- Regulatory coverage is limited to documented restrictions.
+- Full FIA regulatory compliance is not guaranteed.
+- Historical reconstruction incorporates observed race-time
+  adjustments and is not an independent race prediction.
+- Held-out validation measures performance on later cleaned
+  laps within eligible stints rather than unseen races.
+- Some race and driver combinations may contain insufficient
+  data for reliable modeling.
+
+The simulator is intended as an educational retrospective
+decision-support tool, not a live race strategy system.
+
+## Potential Future Improvements
+
+- Monte Carlo race strategy simulations
+- Safety car and virtual safety car modeling
+- Traffic and undercut analysis
+- Alternative tyre compound sequences
+- Optimization across different numbers of pit stops
+- Expanded regulatory coverage
+- Weather-dependent strategy modeling
+- Multi-driver strategy comparisons
+- Telemetry integration
+- Live race strategy analysis
 
 ## Data Source
 
-Historical Formula 1 data is collected through the OpenF1 API.
+[OpenF1 API](https://openf1.org/)
 
-https://openf1.org/
-
-## Project Purpose
-
-This independent project combines my interests in motorsports, data analytics, statistical modeling, optimization, and race strategy while developing practical programming, analytical, and decision-support skills.
-
-The project demonstrates how historical motorsport data can be transformed into actionable analytical insights through data engineering, predictive modeling, optimization, and visualization.
-
-## Example Visualization
-
-Lap-time analysis showing tire stint performance and degradation trends using historical Formula 1 data.
-
-![Lap Time Analysis](lap_time_analysis.jpeg)
+[OpenF1 API Documentation](https://openf1.org/docs/)
 
 ## Author
 
 **Om Korat**
 
-Virginia Tech | FinTech & Business Information Technology
+Virginia Tech
+
+Dual Degree in FinTech and Big Data Analytics
+and Business Information Technology
+
+Interests: Motorsport Performance Analytics,
+Race Strategy, Data Analytics and Decision Support Systems.
+
+[GitHub Profile](https://github.com/omkorat2006)
+
+## Disclaimer
+
+This is an independent motorsport analytics project developed
+for educational and research purposes.
+
+This project is not affiliated with, endorsed by or sponsored
+by Formula 1, the FIA or any Formula 1 racing team.
